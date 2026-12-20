@@ -75,13 +75,16 @@ export default function GallerySphere() {
     };
 
     const addImage = ({ url, filename }: GalleryEntry, index: number) => {
-      const ratio = (index + Math.random()) / IMAGE_COUNT;
+      // The browser tends to resolve early requests first. A coprime stride makes
+      // those first visible images span the sphere instead of one contiguous band.
+      const placementIndex = (index * 29) % IMAGE_COUNT;
+      const ratio = (placementIndex + Math.random()) / IMAGE_COUNT;
       const latitude = Math.acos(1 - 2 * ratio);
-      const longitude = GOLDEN_ANGLE * index;
+      const longitude = GOLDEN_ANGLE * placementIndex;
       const jitter = () => (Math.random() - 0.5) * 0.12;
       const variedLatitude = latitude + jitter();
       const variedLongitude = longitude + jitter();
-      const distance = Math.cbrt((radialRanks[index] + Math.random()) / IMAGE_COUNT);
+      const distance = Math.cbrt((radialRanks[placementIndex] + Math.random()) / IMAGE_COUNT);
       const image = new Image();
       image.decoding = "async";
       const item: GalleryImage = {
