@@ -9,6 +9,7 @@ type GalleryImage = {
   size: number;
   appearedAt: number;
   hoverAmount: number;
+  loaded: boolean;
 };
 
 type GalleryEntry = {
@@ -83,17 +84,21 @@ export default function GallerySphere() {
       const distance = Math.cbrt((radialRanks[index] + Math.random()) / IMAGE_COUNT);
       const image = new Image();
       image.decoding = "async";
+      const item: GalleryImage = {
+        image,
+        filename,
+        x: distance * Math.sin(variedLatitude) * Math.cos(variedLongitude),
+        y: distance * Math.cos(variedLatitude),
+        z: distance * Math.sin(variedLatitude) * Math.sin(variedLongitude),
+        size: (0.13 + Math.random() * 0.035) * 1.2,
+        appearedAt: 0,
+        hoverAmount: 0,
+        loaded: false,
+      };
+      images.push(item);
       image.onload = () => {
-        images.push({
-          image,
-          filename,
-          x: distance * Math.sin(variedLatitude) * Math.cos(variedLongitude),
-          y: distance * Math.cos(variedLatitude),
-          z: distance * Math.sin(variedLatitude) * Math.sin(variedLongitude),
-          size: (0.13 + Math.random() * 0.035) * 1.2,
-          appearedAt: performance.now(),
-          hoverAmount: 0,
-        });
+        item.loaded = true;
+        item.appearedAt = performance.now();
       };
       image.src = url;
     };
@@ -170,6 +175,7 @@ export default function GallerySphere() {
       let nextHoveredImage: GalleryImage | undefined;
       let hoveredBounds: { x: number; y: number; width: number; height: number } | undefined;
       for (const point of projected) {
+        if (!point.item.loaded) continue;
         const aspectRatio = point.item.image.naturalWidth / point.item.image.naturalHeight;
         const longestSide = radius * point.item.size * point.scale;
         const imageWidth = aspectRatio >= 1 ? longestSide : longestSide * aspectRatio;
@@ -184,6 +190,7 @@ export default function GallerySphere() {
 
       hoveredImage = nextHoveredImage;
       for (const point of projected) {
+        if (!point.item.loaded) continue;
         const aspectRatio = point.item.image.naturalWidth / point.item.image.naturalHeight;
         const longestSide = radius * point.item.size * point.scale;
         const imageWidth = aspectRatio >= 1 ? longestSide : longestSide * aspectRatio;
