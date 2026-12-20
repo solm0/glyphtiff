@@ -20,10 +20,10 @@ MARKDOWN_SOURCE_PATH=/absolute/path/to/your/markdown
 IMAGE_SOURCE_PATH=/absolute/path/to/your/images
 ```
 
-The home page recursively counts Markdown and image files from those folders at build time. `.env.local` is ignored by Git.
+`npm run dev` and `npm run build` first optimize every supported image from `IMAGE_SOURCE_PATH` into WebP files in `public/gallery`, then create `public/gallery-manifest.json`.
+
+Commit the generated `public/gallery` directory and `public/gallery-manifest.json` whenever the local image source changes. The Vercel build uses these committed static files and does not run the local gallery preparation step. If `IMAGE_SOURCE_PATH` is missing while preparing the gallery locally, the command logs the configuration error and stops.
 
 ## Deployment
 
 The button above copies `solm0/glyphtiff` into the deployer's Git provider account and connects the new repository to Vercel. Future pushes to the connected production branch trigger deployments automatically.
-
-Vercel cannot read paths on a personal computer. In Vercel deployments, leave the local-path variables unset unless the source content is included in the repository or fetched from remote storage.

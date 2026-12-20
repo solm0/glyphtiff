@@ -1,0 +1,4 @@
+{
+  "buildCommand": "./node_modules/.bin/astro build",
+  "outputDirectory": "dist"
+}

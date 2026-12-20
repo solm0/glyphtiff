@@ -7,6 +7,9 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "prepare:gallery": "node --env-file=.env.local scripts/build-gallery.mjs",
+    "predev": "npm run prepare:gallery",
+    "prebuild": "npm run prepare:gallery",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"
@@ -17,6 +20,7 @@
     "astro": "latest",
     "react": "latest",
     "react-dom": "latest",
+    "sharp": "^0.35.6",
     "tailwindcss": "latest"
   }
 }

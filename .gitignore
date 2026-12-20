@@ -3,3 +3,6 @@ dist/
 .astro/
 .vercel/
 .env.local
+public/gallery
+public/gallery-manifest.json
+.vercel
