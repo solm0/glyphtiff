@@ -8,11 +8,9 @@
   },
   "scripts": {
     "prepare:gallery": "node --env-file=.env.local scripts/build-gallery.mjs",
-    "predev": "npm run prepare:gallery",
-    "prebuild": "npm run prepare:gallery",
-    "dev": "astro dev",
+    "dev": "npm run prepare:gallery && astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "build:local": "npm run prepare:gallery && npm run build"
   },
   "dependencies": {
     "@astrojs/react": "latest",
